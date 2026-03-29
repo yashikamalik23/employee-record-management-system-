@@ -1,0 +1,117 @@
+{% include 'header.html' %}
+
+<style>
+
+body{
+    background: linear-gradient(to right, #5f5ce6, #3f2b96);
+    min-height:100vh;
+}
+
+/* Main Card */
+.card{
+    border-radius:20px !important;
+    border:3px solid black !important;   /* Black Border */
+    box-shadow:0 0 30px rgba(255,255,255,0.9) !important;  /* White Glow */
+    background:white;
+}
+
+.card-body{
+    padding:40px;
+}
+
+/* Heading */
+.card h5{
+    font-size:26px;
+    font-weight:bold;
+    color:#5f5ce6 !important;
+    border-bottom:3px solid #5f5ce6 !important;
+    padding-bottom:10px;
+    text-align:center;
+}
+
+/* Labels */
+label{
+    font-weight:600;
+    color:#333;
+}
+
+/* Inputs */
+.form-control{
+    border-radius:12px;
+    padding:10px;
+    border:1px solid #ccc;
+    transition:0.3s;
+}
+
+.form-control:focus{
+    border-color:#5f5ce6;
+    box-shadow:0 0 10px rgba(95,92,230,0.4);
+}
+
+/* Button */
+.btn-primary{
+    background: linear-gradient(to right, #5f5ce6, #6a5acd);
+    border:none;
+    padding:10px 40px;
+    border-radius:25px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn-primary:hover{
+    background: linear-gradient(to right, #3f2b96, #5f5ce6);
+    transform:scale(1.05);
+}
+
+</style>
+
+
+<div class="card shadow m-5">
+    <div class="card-body">
+        <h5 class="p-2">Employee Login</h5>
+
+        <div class="container-fluid">
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="form-row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Email ID</label>
+                            <input type="email" name="emailid" class="form-control"
+                                placeholder="Enter Email ID" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" name="password" class="form-control"
+                                placeholder="Password" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <input type="submit" value="Login" class="btn btn-primary">
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+{% if error == "no" %}
+<script>
+    alert('Logged In Successfully');
+    window.location = "{% url 'emp_home' %}";
+</script>
+{% endif %}
+
+{% if error == "yes" %}
+<script>
+    alert('Invalid Login Credentials, Try Again....');
+</script>
+{% endif %}
